@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Body Ore — Build a Body You Can Keep | Online Strength &amp; Nutrition Coaching</title>
+<meta name="description" content="Online strength and nutrition coaching for busy professionals and beginners, focused on sustainable weight loss. Certified Personal Trainer (NSQF Level 5) + Sports Nutritionist (NSQF Level 6)." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0d0f12;
+    --bg-2:#11141a;
+    --panel:#12151b;
+    --ink:#ece7db;
+    --muted:#a8a294;
+    --faint:#7d786c;
+    --gold:#c9a24b;
+    --gold-ink:#16130a;
+    --line:#2a2e36;
+    --line-soft:#1e222a;
+    --display:"Barlow Condensed","Arial Narrow",sans-serif;
+    --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:var(--gold-ink)}
+  a{color:var(--gold)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,15,18,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .logo{
+    font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:.02em;
+    color:var(--ink);text-decoration:none;text-transform:uppercase;line-height:1;
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  .logo .dot{color:var(--gold)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    text-decoration:none;cursor:pointer;border:1px solid var(--line);
+    padding:14px 26px;min-height:48px;background:transparent;color:var(--ink);
+    transition:border-color .15s ease,background .15s ease,color .15s ease;
+  }
+  .btn:hover{border-color:var(--gold);color:var(--gold)}
+  .btn-gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:500}
+  .btn-gold:hover{background:#d8b25e;color:var(--gold-ink)}
+  .btn-header{padding:10px 20px;min-height:44px}
+
+  /* ---------- shared ---------- */
+  section{padding:88px 0;border-bottom:1px solid var(--line-soft)}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 18px;
+  }
+  .eyebrow.gold{color:var(--gold)}
+  h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:1.02;margin:0;font-weight:600}
+  h2{font-size:clamp(38px,6vw,56px);letter-spacing:.01em;margin-bottom:20px}
+  .lede{color:var(--muted);max-width:640px;font-size:18px;margin:0 0 44px}
+  .lede strong{color:var(--ink);font-weight:600}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 80px}
+  .wordmark{font-family:var(--display);text-transform:uppercase;font-size:clamp(58px,12vw,124px);font-weight:700;letter-spacing:.005em;line-height:.92;margin:0}
+  .wordmark .dot{color:var(--gold)}
+  .tagline{
+    font-family:var(--display);text-transform:uppercase;font-weight:600;
+    font-size:clamp(30px,5.4vw,52px);color:var(--gold);line-height:1.05;margin:6px 0 34px;
+  }
+  .hero-rule{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+  .hero-rule::before{content:"";width:34px;height:1px;background:var(--gold)}
+  .hero-rule span{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-size:clamp(52px,9vw,92px);max-width:760px}
+  .hero-sub{color:var(--muted);font-size:19px;max-width:620px;margin:26px 0 30px}
+  .credentials{font-size:17px;color:var(--ink);margin:0 0 10px;max-width:700px}
+  .credentials .sep{color:var(--gold);padding:0 4px}
+  .scarcity{color:var(--muted);margin:0 0 38px;max-width:620px}
+  .scarcity strong{color:var(--gold);font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+
+  /* ---------- benefit cards ---------- */
+  .train-line{
+    text-align:center;font-family:var(--mono);font-size:13px;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--ink);margin:0 0 44px;
+  }
+  .train-line .sep{color:var(--gold);padding:0 10px}
+  .grid{display:grid;gap:0;border:1px solid var(--line)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .cell{padding:30px 28px 34px;border-right:1px solid var(--line)}
+  .cell:last-child{border-right:0}
+  .cell .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+  .cell h3{font-size:26px;margin-bottom:12px}
+  .cell p{color:var(--muted);margin:0;font-size:16px}
+
+  /* ---------- sample plan ---------- */
+  .sample{display:grid;grid-template-columns:1.15fr .85fr;border:1px solid var(--line)}
+  .sample>div{padding:30px 30px 34px}
+  .sample>div:first-child{border-right:1px solid var(--line)}
+  .sample h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.22em;color:var(--muted);margin-bottom:22px}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 8px 12px 0;border-bottom:1px solid var(--line)}
+  td{padding:14px 8px 14px 0;border-bottom:1px solid var(--line-soft);color:var(--ink)}
+  td.num,th.num{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  .macros{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+  .macro .label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .macro .value{font-size:30px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+  .macro .sub{color:var(--faint);font-size:14px;margin-top:2px}
+  .sample-note{color:var(--muted);font-size:15px;margin:22px 0 0;max-width:720px}
+  .sample-note a{text-underline-offset:3px}
+
+  /* ---------- who it's for ---------- */
+  .who{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+  .who>div{padding:32px 30px 36px}
+  .who>div:first-child{border-right:1px solid var(--line)}
+  .who h3{font-size:26px;margin-bottom:20px}
+  .who h3 .tick{color:var(--gold)}
+  .who ul{list-style:none;margin:0;padding:0}
+  .who li{padding:11px 0 11px 26px;position:relative;color:var(--muted);border-bottom:1px solid var(--line-soft)}
+  .who li:last-child{border-bottom:0}
+  .who li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+  .who .not li::before{content:"×";color:var(--faint)}
+
+  /* ---------- offers ---------- */
+  .offer{display:flex;flex-direction:column}
+  .offer .num{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.16em;margin:0 0 18px}
+  .offer h3{font-size:32px;margin-bottom:6px}
+  .offer .badge{
+    display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold-ink);background:var(--gold);padding:4px 10px;margin-bottom:14px;align-self:flex-start;
+  }
+  .offer .for{color:var(--muted);font-size:16px;margin:0 0 22px}
+  .offer ul{list-style:none;margin:auto 0 0;padding:0}
+  .offer li{padding:12px 0 12px 24px;position:relative;color:var(--ink);font-size:16px;border-top:1px solid var(--line-soft)}
+  .offer li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+  .offer.recommended{background:var(--bg-2);box-shadow:inset 0 3px 0 var(--gold)}
+  .offers-note{color:var(--muted);font-size:16px;margin:26px 0 0;max-width:760px}
+  .price-anchor{color:var(--ink)}
+  .price-anchor strong{color:var(--gold);font-weight:600}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .about-copy p{color:var(--muted);font-size:18px;margin:0 0 20px}
+  .about-copy p:first-child{color:var(--ink)}
+  .about-copy strong{color:var(--ink)}
+  .cred-strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+  .cred-strip>div{padding:26px 24px;border-right:1px solid var(--line)}
+  .cred-strip>div:last-child{border-right:0}
+  .cred-strip .big{font-family:var(--display);font-size:36px;font-weight:600;text-transform:uppercase;color:var(--gold);line-height:1;margin:0 0 10px}
+  .cred-strip .small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0;line-height:1.7}
+  .cadence{margin-top:26px;border:1px solid var(--line);padding:26px 28px}
+  .cadence .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+  .cadence ul{list-style:none;margin:0;padding:0}
+  .cadence li{padding:10px 0 10px 24px;position:relative;color:var(--muted);border-bottom:1px solid var(--line-soft)}
+  .cadence li:last-child{border-bottom:0}
+  .cadence li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+  .cadence li strong{color:var(--ink);font-weight:600}
+
+  /* ---------- testimonials ---------- */
+  .testimonials{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+  .testimonial{margin:0;padding:34px 28px 36px}
+  .testimonial:not(:last-child){border-right:1px solid var(--line)}
+  .testimonial blockquote{margin:0;color:var(--ink);font-size:18px;line-height:1.65}
+  .testimonial blockquote::before{
+    content:"“";display:block;font-family:var(--display);font-size:54px;font-weight:600;
+    line-height:.65;color:var(--gold);margin-bottom:20px;
+  }
+  .testimonial figcaption{
+    margin-top:28px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);line-height:1.7;
+  }
+  .testimonial figcaption strong{color:var(--gold);font-weight:500}
+
+  /* ---------- FAQ ---------- */
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:22px 4px;min-height:64px;font-size:18px;font-weight:500;color:var(--ink);
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{font-family:var(--mono);color:var(--gold);font-size:20px;flex:none;transition:transform .15s ease}
+  .faq details[open ] summary .plus{transform:rotate(45deg)}
+  .faq .answer{color:var(--muted);padding:0 4px 26px;max-width:780px;margin:0}
+  .faq .answer strong{color:var(--ink)}
+
+  /* ---------- application ---------- */
+  .apply-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+  .apply-copy p{color:var(--muted);font-size:18px;margin:0 0 20px}
+  .apply-copy .fallback{font-size:16px}
+  .apply-copy .fallback a{text-underline-offset:3px}
+  form .field{margin-bottom:20px}
+  form label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  form label .opt{text-transform:none;letter-spacing:0;color:var(--faint)}
+  form input,form select,form textarea{
+    width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    font-family:var(--body);font-size:16px;padding:13px 14px;min-height:50px;border-radius:0;
+    appearance:none;-webkit-appearance:none;
+  }
+  form textarea{min-height:96px;resize:vertical;line-height:1.5}
+  form select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9a24b' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center;padding-right:42px;
+  }
+  form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .form-how{border:1px solid var(--line);background:var(--bg-2);padding:20px 22px;margin-top:28px}
+  .form-how p{color:var(--muted);font-size:15px;margin:0 0 12px}
+  .form-how p strong{color:var(--ink)}
+  .email-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:16px}
+  .email-plain{font-family:var(--mono);font-size:15px;color:var(--gold);word-break:break-all}
+  .btn-small{padding:9px 16px;min-height:40px;font-size:12px}
+  .form-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+  .form-status{color:var(--gold);font-size:15px;margin:18px 0 0;min-height:24px}
+  .form-status.error{color:#e08a6d}
+  .form-closing{color:var(--faint);font-size:15px;margin:8px 0 0}
+
+  /* ---------- footer ---------- */
+  footer{padding:34px 0 44px}
+  .footer-in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+  footer p{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--faint)}
+  footer a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+  footer a:hover{color:var(--gold)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    section{padding:64px 0}
+    .hero{padding:52px 0 64px}
+    .grid-4{grid-template-columns:1fr 1fr}
+    .grid-4 .cell{border-bottom:1px solid var(--line)}
+    .grid-4 .cell:nth-child(2n){border-right:0}
+    .grid-4 .cell:nth-child(n+3){border-bottom:0}
+    .grid-3{grid-template-columns:1fr}
+    .grid-3 .cell{border-right:0;border-bottom:1px solid var(--line)}
+    .grid-3 .cell:last-child{border-bottom:0}
+    .sample{grid-template-columns:1fr}
+    .sample>div:first-child{border-right:0;border-bottom:1px solid var(--line)}
+    .who{grid-template-columns:1fr}
+    .who>div:first-child{border-right:0;border-bottom:1px solid var(--line)}
+    .about-grid,.apply-grid{grid-template-columns:1fr;gap:40px}
+    .testimonials{grid-template-columns:1fr}
+    .testimonial:not(:last-child){border-right:0;border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 20px}
+    .btn-header{padding:10px 14px;font-size:12px}
+    .logo{font-size:26px}
+    .cta-row .btn{flex:1 1 100%}
+    .grid-4{grid-template-columns:1fr}
+    .grid-4 .cell{border-right:0;border-bottom:1px solid var(--line)}
+    .grid-4 .cell:last-child{border-bottom:0}
+    .cred-strip{grid-template-columns:1fr}
+    .cred-strip>div{border-right:0;border-bottom:1px solid var(--line)}
+    .cred-strip>div:last-child{border-bottom:0}
+    .field-row{grid-template-columns:1fr}
+    .form-actions .btn{flex:1 1 100%}
+    .sample>div,.cell,.who>div,.testimonial{padding:26px 22px 30px}
+    .testimonial blockquote{font-size:18px}
+    td,th{font-size:15px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top">Body Ore<span class="dot">.</span></a>
+    <a class="btn btn-header" href="#apply">Apply</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="wordmark" aria-hidden="true">Body Ore<span class="dot">.</span></p>
+      <p class="tagline" aria-hidden="true">Shape what's within.</p>
+      <div class="hero-rule"><span>Body Ore — Online Strength &amp; Nutrition Coaching</span></div>
+      <h1>Build a body you can keep.</h1>
+      <p class="hero-sub">Online strength and nutrition coaching for busy professionals and beginners, focused on sustainable weight loss and getting stronger — programmed around your actual schedule, not a generic PDF, not a 30-day fix.</p>
+      <p class="credentials">Certified Personal Trainer (NSQF Level 5) + Sports Nutritionist (NSQF Level 6)<span class="sep">·</span>10+ years coaching<span class="sep">·</span>100% online</p>
+      <p class="scarcity"><strong>I coach a maximum of 3 clients at a time, and I choose them carefully. Applications are open.</strong></p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#apply">Apply for Coaching</a>
+        <a class="btn" href="#how">See How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section aria-label="What coaching covers">
+    <div class="wrap">
+      <p class="train-line">Train Better<span class="sep">·</span>Eat Better<span class="sep">·</span>Live Better</p>
+      <div class="grid grid-4">
+        <div class="cell">
+          <p class="kicker">Fat Loss</p>
+          <h3>A real deficit strategy</h3>
+          <p>Calorie and nutrition targets built around your training, not a crash diet.</p>
+        </div>
+        <div class="cell">
+          <p class="kicker">Strength</p>
+          <h3>Progressive programming</h3>
+          <p>Sets and reps that build on the last block — not a random new workout every week.</p>
+        </div>
+        <div class="cell">
+          <p class="kicker">Muscle</p>
+          <h3>Trained for progression</h3>
+          <p>Volume and load tracked so you know when to push and when to hold.</p>
+        </div>
+        <div class="cell">
+          <p class="kicker">Habits</p>
+          <h3>Built to stick</h3>
+          <p>A plan sized to your actual life, so it survives busy weeks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow">No guesswork, just a system</p>
+      <h2>How a program is built</h2>
+      <div class="grid grid-4" style="margin-top:40px">
+        <div class="cell">
+          <p class="kicker">01 — Assess</p>
+          <h3>Where you start</h3>
+          <p>Training history, schedule, current diet, and any limitations — the real starting point, not a generic form.</p>
+        </div>
+        <div class="cell">
+          <p class="kicker">02 — Build</p>
+          <h3>Training + nutrition, matched</h3>
+          <p>A plan designed around you, with training load and food targets moving together.</p>
+        </div>
+        <div class="cell">
+          <p class="kicker">03 — Track</p>
+          <h3>What actually happened</h3>
+          <p>Performance, adherence, weight, and measurements logged every week — not left to memory.</p>
+        </div>
+        <div class="cell">
+          <p class="kicker">04 — Adapt</p>
+          <h3>The plan changes with you</h3>
+          <p>Sets, reps, and targets get adjusted from what your data shows, not from guesswork.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE PLAN -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">What you actually receive</p>
+      <h2>A real plan, not a PDF</h2>
+      <div class="sample" style="margin-top:40px">
+        <div>
+          <h3>Sample training day</h3>
+          <table>
+            <thead>
+              <tr><th scope="col">Exercise</th><th scope="col" class="num">Sets × Reps</th><th scope="col" class="num">RIR</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Barbell Back Squat</td><td class="num">4 × 6–8</td><td class="num">2</td></tr>
+              <tr><td>Romanian Deadlift</td><td class="num">3 × 8–10</td><td class="num">2</td></tr>
+              <tr><td>Walking Lunge</td><td class="num">3 × 10/leg</td><td class="num">1</td></tr>
+              <tr><td>Leg Curl</td><td class="num">3 × 12–15</td><td class="num">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Sample nutrition targets</h3>
+          <div class="macros">
+            <div class="macro"><p class="label">Calories</p><p class="value">2,150</p></div>
+            <div class="macro"><p class="label">Protein</p><p class="value">160g</p><p class="sub">0.9g/lb</p></div>
+            <div class="macro"><p class="label">Carbs</p><p class="value">220g</p></div>
+            <div class="macro"><p class="label">Fat</p><p class="value">65g</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="sample-note">Sample data for illustration — every plan is built from your own assessment, not a template. Want a rough idea of your own numbers first? Try the free <a href="https://bodyore.github.io/Calorie-Cal/" target="_blank" rel="noopener">Body Ore calorie calculator</a>.</p>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Is this for you</p>
+      <h2>Who this works for</h2>
+      <p class="lede">This is built for <strong>busy professionals and beginners</strong> who want steady, measurable progress without living in the gym.</p>
+      <div class="who">
+        <div>
+          <h3><span class="tick">✓</span> This is for you if</h3>
+          <ul>
+            <li>You've started and stopped before</li>
+            <li>You don't know what to eat despite trying</li>
+            <li>You train but aren't progressing</li>
+            <li>Your routine doesn't fit your actual life</li>
+            <li>You want a plan that gets adjusted, not a PDF that gets forgotten</li>
+          </ul>
+        </div>
+        <div class="not">
+          <h3>Not for you if</h3>
+          <ul>
+            <li>You want a 30-day miracle</li>
+            <li>You don't want to track anything</li>
+            <li>You want someone to do the work for you</li>
+            <li>You are training for competitive sport and need daily, in-person supervision</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section id="offers">
+    <div class="wrap">
+      <p class="eyebrow">What's on offer</p>
+      <h2>Three ways to work together</h2>
+      <p class="lede price-anchor"><strong>Programs start at a minimum of ₹5,000/month.</strong> Exact pricing is confirmed after your assessment, based on what you actually need — no packages pushed on you.</p>
+      <div class="grid grid-3">
+        <div class="cell offer">
+          <p class="num">01</p>
+          <h3>Training</h3>
+          <p class="for">For you if: your food is roughly sorted, but your training has no structure or progression.</p>
+          <ul>
+            <li>Personalised strength program built around your schedule and equipment</li>
+            <li>Form check via video</li>
+            <li>Live online sessions: near-daily for the first 3 weeks while you learn the movements, then 3–4 sessions a week</li>
+          </ul>
+        </div>
+        <div class="cell offer">
+          <p class="num">02</p>
+          <h3>Nutrition</h3>
+          <p class="for">For you if: you already train, but your weight and energy don't reflect the effort.</p>
+          <ul>
+            <li>Individualised calorie and macro targets</li>
+            <li>Diet reviewed and adjusted every 3–4 weeks based on your progress</li>
+            <li>Works alongside any training you already do</li>
+          </ul>
+        </div>
+        <div class="cell offer recommended">
+          <p class="num">03</p>
+          <span class="badge">Recommended</span>
+          <h3>Training + Nutrition</h3>
+          <p class="for">For you if: you want one system where training load and food move together. This is what most clients choose, and what I recommend if weight loss is the goal.</p>
+          <ul>
+            <li>Everything in Training, plus nutrition programmed around your training</li>
+            <li>One coach, one plan — live sessions plus diet reviews every 3–4 weeks</li>
+            <li>Adjustments based on your data, not guesswork</li>
+          </ul>
+        </div>
+      </div>
+      <p class="offers-note">I coach a maximum of 3 clients at a time so every client gets my full attention. Spots open only when a client finishes. If applications are full, you can join the waitlist by email.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow">Behind the program</p>
+      <h2>Your coach</h2>
+      <div class="about-grid" style="margin-top:36px">
+        <div class="about-copy">
+          <p><strong>I'm Dhruv.</strong> Certified personal trainer (NSQF Level 5) and sports nutritionist (NSQF Level 6), with over a decade of coaching experience, working entirely online.</p>
+          <p>I coach a small number of clients at a time — never more than three — so every program gets proper attention. For the first three weeks we train together almost every day — stretches, warm-ups and movement basics, one hour at a time. Once you've got it, we settle into three to four sessions a week.</p>
+          <p>My job isn't to motivate you for thirty days. It's to build a system you can keep following once the motivation runs out, and to adjust it based on what your own numbers say.</p>
+        </div>
+        <div>
+          <div class="cred-strip">
+            <div><p class="big">Level 5</p><p class="small">Personal Fitness Trainer, NSQF</p></div>
+            <div><p class="big">Level 6</p><p class="small">Sports Nutrition, NSQF</p></div>
+            <div><p class="big">10+ Years</p><p class="small">Coaching experience</p></div>
+          </div>
+          <div class="cadence">
+            <p class="kicker">How we work together</p>
+            <ul>
+              <li><strong>First 3 weeks:</strong> live online sessions almost every day (one day off), one hour each — stretches, warm-ups and movement basics.</li>
+              <li><strong>After that:</strong> 3–4 live sessions a week, once the movements are yours.</li>
+              <li><strong>Diet:</strong> reviewed and adjusted every 3–4 weeks, based on your progress.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="wrap">
+      <p class="eyebrow">Client reviews</p>
+      <h2>What clients say</h2>
+      <div class="testimonials" style="margin-top:40px">
+        <figure class="testimonial">
+          <blockquote>I've been training with Dhruv for nearly 2 years. What started as a fitness journey became a complete lifestyle transformation — better consistency, better fitness, and a much healthier relationship with food. It's not just workouts or a diet; it's understanding your body and building habits that last. I would highly recommend Dhruv.</blockquote>
+          <figcaption><strong>Ashish, Hyderabad</strong> — training with Dhruv for nearly 2 years</figcaption>
+        </figure>
+        <figure class="testimonial">
+          <blockquote>Dhruv is very knowledgeable and professional trainer, he always takes contextual understanding first and then customise the training accordingly which makes results better and more effective. Thanks Dhruv for always keeping me health-focused with your exercise sessions and recommended diet, it makes my body feel better.</blockquote>
+          <figcaption><strong>Rahul, Mumbai</strong></figcaption>
+        </figure>
+        <figure class="testimonial">
+          <blockquote>Thank you Dhruv for utmost dedication. Your honest guidance, scientific knowledge, and handson experience has helped me achieve fat loss and build strength naturally. I truly appreciate how realistic and transparent you are about what’s achievable, especially for women. Thank you for focusing on sustainable results rather than unrealistic promises. Grateful to have you guiding my fitness journey!</blockquote>
+          <figcaption><strong>Megha, Bangalore</strong> — training with Dhruv for ~2.5 years</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you apply</h2>
+      <div class="faq" style="margin-top:36px">
+        <details>
+          <summary>How much does it cost?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Programs start at a minimum of <strong>₹5,000/month</strong>. Your exact price depends on whether you need training, nutrition, or both, and is confirmed after your assessment — before you commit to anything.</p>
+        </details>
+        <details>
+          <summary>Why only 3 clients?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Because I would rather coach three people properly than thirty people generically. Keeping the roster small means every client gets my full attention — live sessions, program adjustments, and diet reviews. When spots are full, applications go to a waitlist.</p>
+        </details>
+        <details>
+          <summary>Is it fully online?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Yes. Your program, check-ins, form checks and adjustments all happen online, so it works wherever you are and whatever your schedule looks like.</p>
+        </details>
+        <details>
+          <summary>Do I need a gym membership?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Not on day one. We start at home with stretches, warm-ups and mobility work — a resistance band is useful, nothing more is needed. As you progress, we move into gym training, and that's when you'll need access to standard gym equipment.</p>
+        </details>
+        <details>
+          <summary>I'm a complete beginner. Is this for me?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Yes — beginners and busy professionals are exactly who this is built for. You do not need experience; you need consistency.</p>
+        </details>
+        <details>
+          <summary>What food will I have to eat?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Food you actually eat. Vegetarian, non-vegetarian, eggetarian — targets are built around your preferences and routine, not a fixed meal chart copied from the internet.</p>
+        </details>
+        <details>
+          <summary>How often do we train together?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">For the first three weeks, almost every day (one day off) — one-hour live online sessions covering stretches, warm-ups and movement basics, because that's how the foundation gets built. Once you've understood the movements, we move to three to four sessions a week. Your diet plan is reviewed and adjusted every three to four weeks.</p>
+        </details>
+        <details>
+          <summary>How do I start?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Send an application below. I read every one personally and reply within <strong>24–48 hours</strong> with honest next steps — including if I don't think I'm the right coach for you.</p>
+        </details>
+        <details>
+          <summary>How does payment work?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="answer">Payment is taken upfront for the month, before your program starts. If within the first 7 days you feel it's not right for you, you can stop and get a <strong>full refund — no questions, no hard feelings</strong>. After the first week, the month runs its course.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATION -->
+  <section id="apply" style="border-bottom:0">
+    <div class="wrap">
+      <div class="apply-grid">
+        <div class="apply-copy">
+          <p class="eyebrow gold">Get started</p>
+          <h2>Apply for a coaching spot</h2>
+          <p>I coach a maximum of 3 clients at a time, so I review every application personally. Tell me where you are and where you want to get to. If we're a fit, I'll reply with next steps and exact pricing. If we're not, I'll tell you that too.</p>
+          <p class="fallback">Prefer email? Write to <a href="mailto:HeyCoach@proton.me">HeyCoach@proton.me</a> with your goal, training background, and weekly schedule.</p>
+        </div>
+        <form id="apply-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">1. Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="f-email">2. Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-city">3. City <span class="opt">(optional — coaching is online)</span></label>
+              <input id="f-city" name="city" type="text" autocomplete="address-level2" />
+            </div>
+            <div class="field">
+              <label for="f-goal">4. Your main goal</label>
+              <select id="f-goal" name="goal">
+                <option value="">Select…</option>
+                <option>Weight loss</option>
+                <option>Muscle gain</option>
+                <option>Strength</option>
+                <option>General fitness</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-current">5. Current training — what do you do now, how many days a week?</label>
+            <textarea id="f-current" name="current"></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-equipment">6. Equipment access</label>
+              <select id="f-equipment" name="equipment">
+                <option value="">Select…</option>
+                <option>Full gym</option>
+                <option>Dumbbells at home</option>
+                <option>Bodyweight only</option>
+              </select>
+            </div>
+</div>
+          <div class="field">
+            <label for="f-food">7. Food preference (vegetarian / eggetarian / non-vegetarian) and any restrictions</label>
+            <input id="f-food" name="food" type="text" />
+          </div>
+          <div class="field">
+            <label for="f-schedule">8. Your typical work schedule — when can you realistically train?</label>
+            <textarea id="f-schedule" name="schedule"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-health">9. Any injuries, medical conditions, or medications I should know about?</label>
+            <textarea id="f-health" name="health"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-why">10. Why now? What has stopped you before?</label>
+            <textarea id="f-why" name="why"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-program">11. Which program are you interested in?</label>
+            <select id="f-program" name="program">
+              <option value="">Select…</option>
+              <option>Training</option>
+              <option>Nutrition</option>
+              <option>Both</option>
+              <option>Not sure — advise me</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-else">12. Anything else I should know?</label>
+            <textarea id="f-else" name="else"></textarea>
+          </div>
+          <div class="form-how">
+            <p><strong>How sending works:</strong> “Send Application” opens your own email app, addressed to HeyCoach@proton.me with your answers filled in. It does not send anything by itself — you press send in your email app.</p>
+            <p>If nothing opens when you tap Send, your device has no email app set up — copy the application text and email it to HeyCoach@proton.me from any mailbox.</p>
+            <div class="email-row">
+              <span class="email-plain">HeyCoach@proton.me</span>
+              <button class="btn btn-small" type="button" id="copy-email-btn">Copy email address</button>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">Send Application</button>
+            <button class="btn" type="button" id="copy-btn">Copy Application Text</button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-closing">Thanks — I read every application personally and reply within 24–48 hours. Your details are never shared. If we don't end up working together, your application details are deleted.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <p>© 2026 Body Ore</p>
+    <p><a href="mailto:HeyCoach@proton.me">HeyCoach@proton.me</a></p>
+    <p>Online coaching, worldwide</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('apply-form');
+  var status = document.getElementById('form-status');
+  var copyBtn = document.getElementById('copy-btn');
+  var copyEmailBtn = document.getElementById('copy-email-btn');
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', function () {
+      var email = 'HeyCoach@proton.me';
+      function done() {
+        var original = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = 'Copied';
+        setTimeout(function () { copyEmailBtn.textContent = original; }, 2000);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (err) { /* address is shown as plain text to copy manually */ }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  var FIELDS = [
+    ['name',      '1. Name'],
+    ['email',     '2. Email'],
+    ['city',      '3. City'],
+    ['goal',      '4. Main goal'],
+    ['current',   '5. Current training (what I do now, days per week)'],
+    ['equipment', '6. Equipment access'],
+    ['food',      '7. Food preference and restrictions'],
+    ['schedule',  '8. Work schedule / when I can train'],
+    ['health',    '9. Injuries, medical conditions, or medications'],
+    ['why',       '10. Why now / what has stopped me before'],
+    ['program',   '11. Program I am interested in'],
+    ['else',      '12. Anything else']
+  ];
+
+  function val(name) {
+    var el = form.elements[name];
+    return el ? el.value.trim() : '';
+  }
+
+  function validate() {
+    if (!val('name')) {
+      status.textContent = 'Please add your name so I know who I am replying to.';
+      status.className = 'form-status error';
+      form.elements['name'].focus();
+      return false;
+    }
+    var email = val('email');
+    if (!email || email.indexOf('@') < 1 || email.indexOf('.') < 0) {
+      status.textContent = 'Please add a valid email — that is where my reply goes.';
+      status.className = 'form-status error';
+      form.elements['email'].focus();
+      return false;
+    }
+    return true;
+  }
+
+  function compose() {
+    var lines = ['Body Ore coaching application', ''];
+    FIELDS.forEach(function (f) {
+      lines.push(f[1] + ': ' + (val(f[0]) || '—'));
+    });
+    return lines.join('\n');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    var subject = 'Body Ore coaching application — ' + val('name');
+    var href = 'mailto:HeyCoach@proton.me'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(compose());
+    status.className = 'form-status';
+    status.textContent = 'Opening your email app, addressed to HeyCoach@proton.me with your answers filled in — nothing is sent until you press send there. If nothing opens, your device has no email app set up: use “Copy Application Text” and email it to HeyCoach@proton.me from any mailbox.';
+    var a = document.createElement('a');
+    a.href = href;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  copyBtn.addEventListener('click', function () {
+    if (!validate()) return;
+    var text = compose();
+    function done() {
+      status.className = 'form-status';
+      status.textContent = 'Application copied. Paste it into an email to HeyCoach@proton.me and send.';
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (err) {
+        status.className = 'form-status error';
+        status.textContent = 'Copy did not work in this browser — please email HeyCoach@proton.me with your goal, training background, and weekly schedule.';
+      }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>
